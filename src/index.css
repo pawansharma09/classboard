@@ -1,0 +1,246 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Custom sleek scrollbars for slide sidebar and popovers */
+.cb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.4) transparent;
+}
+.cb-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cb-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+}
+.cb-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.6);
+}
+
+/* Theme surface CSS variables */
+:root,
+[data-theme='light'] {
+  --cb-bg-desk: #e9eef5;
+  --cb-surface: rgba(255, 255, 255, 0.94);
+  --cb-surface-solid: #ffffff;
+  --cb-surface-muted: #f1f5f9;
+  --cb-surface-hover: #e2e8f0;
+  --cb-border: rgba(15, 23, 42, 0.1);
+  --cb-border-strong: rgba(15, 23, 42, 0.18);
+  --cb-text: #0f172a;
+  --cb-text-muted: #64748b;
+  --cb-accent: #2563eb;
+  --cb-accent-soft: rgba(37, 99, 235, 0.12);
+  --cb-accent-text: #ffffff;
+  --cb-danger: #dc2626;
+  --cb-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.16), 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme='dark'] {
+  --cb-bg-desk: #0b1120;
+  --cb-surface: rgba(17, 24, 39, 0.94);
+  --cb-surface-solid: #111827;
+  --cb-surface-muted: #1f2937;
+  --cb-surface-hover: #334155;
+  --cb-border: rgba(248, 250, 252, 0.1);
+  --cb-border-strong: rgba(248, 250, 252, 0.2);
+  --cb-text: #f1f5f9;
+  --cb-text-muted: #94a3b8;
+  --cb-accent: #60a5fa;
+  --cb-accent-soft: rgba(96, 165, 250, 0.18);
+  --cb-accent-text: #0f172a;
+  --cb-danger: #f87171;
+  --cb-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.55), 0 2px 10px -2px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme='chalkboard'] {
+  --cb-bg-desk: #11241c;
+  --cb-surface: rgba(22, 46, 36, 0.94);
+  --cb-surface-solid: #162e24;
+  --cb-surface-muted: #1f3f32;
+  --cb-surface-hover: #295241;
+  --cb-border: rgba(245, 236, 209, 0.14);
+  --cb-border-strong: rgba(245, 236, 209, 0.26);
+  --cb-text: #f7f3e6;
+  --cb-text-muted: #b5c4b8;
+  --cb-accent: #e5b769;
+  --cb-accent-soft: rgba(229, 183, 105, 0.2);
+  --cb-accent-text: #162e24;
+  --cb-danger: #fda4af;
+  --cb-shadow: 0 12px 34px -8px rgba(4, 15, 10, 0.65), 0 2px 10px -2px rgba(4, 15, 10, 0.45);
+}
+
+.cb-panel {
+  background: var(--cb-surface);
+  border: 1px solid var(--cb-border);
+  color: var(--cb-text);
+  box-shadow: var(--cb-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cb-btn {
+  color: var(--cb-text);
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.cb-btn:hover:not(:disabled) {
+  background: var(--cb-surface-hover);
+}
+
+.cb-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.cb-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.cb-btn-active {
+  background: var(--cb-accent-soft) !important;
+  color: var(--cb-accent) !important;
+}
+
+.cb-btn-solid-accent {
+  background: var(--cb-accent);
+  color: var(--cb-accent-text);
+}
+
+.cb-btn-solid-accent:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+/* Rich text inline editor clean list rendering */
+.cb-richtext-editor ul {
+  list-style-type: disc;
+  padding-left: 1.4em;
+  margin: 0.1em 0;
+}
+.cb-richtext-editor ol {
+  list-style-type: decimal;
+  padding-left: 1.4em;
+  margin: 0.1em 0;
+}
+.cb-richtext-editor:focus {
+  outline: none;
+}
+
+/* Range input clean styling */
+input[type='range'].cb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cb-surface-hover);
+  outline: none;
+}
+input[type='range'].cb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cb-accent);
+  border: 2px solid var(--cb-surface-solid);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+input[type='range'].cb-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cb-accent);
+  border: 2px solid var(--cb-surface-solid);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* KaTeX equation display adjustments */
+.cb-katex .katex-display {
+  margin: 0;
+}
+.cb-katex .katex {
+  font-size: 1em;
+}
+
+/* Smooth modal entrance */
+@keyframes cbPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.cb-animate-pop {
+  animation: cbPopIn 160ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+/* Floating live emoji reaction animation */
+@keyframes cbFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-260px) scale(0.95);
+  }
+}
+.cb-float-reaction {
+  animation: cbFloatUp 2.5s ease-out forwards;
+}
+
+/* Print-only multi-page lesson export styling */
+@media print {
+  @page {
+    margin: 0;
+  }
+  body {
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+  .cb-print-hide {
+    display: none !important;
+  }
+  .cb-print-sheet {
+    page-break-after: always;
+    break-after: page;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .cb-print-sheet:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
